@@ -1,1385 +1,983 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-  <title>P V Sai Ganesh | Full Stack Engineer</title>
-  <meta name="description" content="My Portfolio" />
+  <title>P V Sai Ganesh — Full Stack &amp; Mobile Engineer</title>
+  <meta name="description"
+    content="Portfolio of P V Sai Ganesh — Full Stack Developer &amp; Mobile App Developer specializing in MERN, React Native, and AI-powered digital products." />
+  <meta name="theme-color" content="#fafaf8" id="meta-theme-color" />
+
+  <!-- Prevent flash of incorrect theme before first paint -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("portfolio-theme");
+        var legacyDark = localStorage.getItem("darkMode");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = savedTheme || (legacyDark === "enabled" ? "dark" : legacyDark === "disabled" ? "light" : (prefersDark ? "dark" : "light"));
+        document.documentElement.setAttribute("data-theme", theme);
+        var metaTheme = document.getElementById("meta-theme-color");
+        if (metaTheme) {
+          metaTheme.setAttribute("content", theme === "dark" ? "#08080a" : "#fafaf8");
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700;900&display=swap"
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css"
-    integrity="sha384-TX8t27EcRE3e/ihU7zmQxVncDAy5uIKz4rEkgIXeMed4M0jlfIDPvg6uqKI2xXr2" crossorigin="anonymous" />
   <link rel="stylesheet" href="css/style.css" />
-  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
-    integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
-    crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-ho+j7jyWK8fNQe+A12Hb8AhRq26LrZ/JpcUGGOn+Y7RsweNrtN/tE3MoK7ZeZDyx"
-    crossorigin="anonymous"></script>
 </head>
 
 <body>
-  <svg class="icon-sprite" aria-hidden="true" focusable="false">
-    <symbol id="icon-home" viewBox="0 0 24 24">
-      <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-      <polyline points="9 22 9 12 15 12 15 22" />
-    </symbol>
-    <symbol id="icon-about" viewBox="0 0 24 24">
-      <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-      <circle cx="12" cy="7" r="4" />
-    </symbol>
-    <symbol id="icon-projects" viewBox="0 0 24 24">
-      <rect x="2" y="3" width="20" height="18" rx="2" ry="2" />
-      <line x1="2" y1="9" x2="22" y2="9" />
-      <line x1="6" y1="6" x2="6.01" y2="6" />
-      <line x1="10" y1="6" x2="10.01" y2="6" />
-      <line x1="14" y1="6" x2="14.01" y2="6" />
-    </symbol>
-    <symbol id="icon-work" viewBox="0 0 24 24">
-      <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-    </symbol>
-    <symbol id="icon-certificate" viewBox="0 0 24 24">
-      <circle cx="12" cy="8" r="7" />
-      <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
-    </symbol>
-    <symbol id="icon-contact" viewBox="0 0 24 24">
-      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-      <polyline points="22,6 12,13 2,6" />
-    </symbol>
-    <symbol id="icon-chat" viewBox="0 0 24 24">
-      <path
-        d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-    </symbol>
-    <symbol id="icon-mail" viewBox="0 0 24 24">
-      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-      <polyline points="22,6 12,13 2,6" />
-    </symbol>
-    <symbol id="icon-phone" viewBox="0 0 24 24">
-      <path
-        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-    </symbol>
-    <symbol id="icon-resume" viewBox="0 0 24 24">
-      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-      <path d="M10 9H8" />
-      <path d="M16 13H8" />
-      <path d="M16 17H8" />
-    </symbol>
-  </svg>
-  <header class="header">
-    <div class="header__content pt-1 pt-md-0 pt-lg-0">
-      <label class="burger d-md-none" for="burger">
-        <input type="checkbox" id="burger" />
-        <span> </span>
-        <span> </span>
-        <span> </span>
-      </label>
-      <!-- <div class="header__main-ham-menu-cont pr-5">
-          
-          <img
-            src="./assets/png/menus.png"
-            height="30px"
-            width="30px"
-            alt="hamburger menu"
-            class="header__main-ham-menu menu-icon"
-          />
-          <img
-            src="./assets/png/close.png"
-            height="30px"
-            width="30px"
-            alt="hamburger menu close"
-            class="header__main-ham-menu-close d-none menu-icon"
-          />
-        </div> -->
-      <div class="header__logo-container pl-0 pl-md-5">
-        <!-- <div class="header__logo-img-cont">
-            <img
-              src="./assets/jpeg/real-profile-pic.png"
-              alt="Sai"
-              class="header__logo-img"
-            />
-          </div> -->
+  <a class="skip-link" href="#home">Skip to content</a>
 
-        <span class="header__logo-sub fw-bolder">
-          <span class="d-none d-md-inline">P V </span>
-          <span class="d-none d-md-inline">Sai Ganesh</span>
-          <span class="d-inline d-md-none">Sai</span>
+  <!-- Top Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner container">
+      <a href="#home" class="brand" aria-label="P V Sai Ganesh Home">
+        <span class="brand__mark" aria-hidden="true">SG</span>
+        <span class="brand__name">
+          <span class="brand__name-full">P V Sai Ganesh</span>
+          <span class="brand__name-short">Sai Ganesh</span>
         </span>
-      </div>
-      <a class="header-contact-link" target="_blank" rel="noreferrer" href="https://wa.me/917780531969?text=Hi"
-        aria-label="Chat on WhatsApp">
-        <!-- <svg class="site-icon" aria-hidden="true"><use href="#icon-chat"></use></svg>-->
-        <span><img width="20" height="20" src="./assets/png/whatsapp.png" alt="WhatsApp"
-            class="header-contact-icon" /></span>
-        <span class="header-contact-text">Chat</span>
       </a>
-      <div class="d-md-none d-block">
-        <button class="btn d-md-none d-inline">
-          <label class="theme-switch h-100 w-100">
-            <input id="switch-mobile" type="checkbox" class="theme-switch__checkbox" />
-            <div class="theme-switch__container">
-              <div class="theme-switch__clouds"></div>
-              <div class="theme-switch__stars-container">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 55" fill="none">
-                  <path fill-rule="evenodd" clip-rule="evenodd"
-                    d="M135.831 3.00688C135.055 3.85027 134.111 4.29946 133 4.35447C134.111 4.40947 135.055 4.85867 135.831 5.71123C136.607 6.55462 136.996 7.56303 136.996 8.72727C136.996 7.95722 137.172 7.25134 137.525 6.59129C137.886 5.93124 138.372 5.39954 138.98 5.00535C139.598 4.60199 140.268 4.39114 141 4.35447C139.88 4.2903 138.936 3.85027 138.16 3.00688C137.384 2.16348 136.996 1.16425 136.996 0C136.996 1.16425 136.607 2.16348 135.831 3.00688ZM31 23.3545C32.1114 23.2995 33.0551 22.8503 33.8313 22.0069C34.6075 21.1635 34.9956 20.1642 34.9956 19C34.9956 20.1642 35.3837 21.1635 36.1599 22.0069C36.9361 22.8503 37.8798 23.2903 39 23.3545C38.2679 23.3911 37.5976 23.602 36.9802 24.0053C36.3716 24.3995 35.8864 24.9312 35.5248 25.5913C35.172 26.2513 34.9956 26.9572 34.9956 27.7273C34.9956 26.563 34.6075 25.5546 33.8313 24.7112C33.0551 23.8587 32.1114 23.4095 31 23.3545ZM0 36.3545C1.11136 36.2995 2.05513 35.8503 2.83131 35.0069C3.6075 34.1635 3.99559 33.1642 3.99559 32C3.99559 33.1642 4.38368 34.1635 5.15987 35.0069C5.93605 35.8503 6.87982 36.2903 8 36.3545C7.26792 36.3911 6.59757 36.602 5.98015 37.0053C5.37155 37.3995 4.88644 37.9312 4.52481 38.5913C4.172 39.2513 3.99559 39.9572 3.99559 40.7273C3.99559 39.563 3.6075 38.5546 2.83131 37.7112C2.05513 36.8587 1.11136 36.4095 0 36.3545ZM56.8313 24.0069C56.0551 24.8503 55.1114 25.2995 54 25.3545C55.1114 25.4095 56.0551 25.8587 56.8313 26.7112C57.6075 27.5546 57.9956 28.563 57.9956 29.7273C57.9956 28.9572 58.172 28.2513 58.5248 27.5913C58.8864 26.9312 59.3716 26.3995 59.9802 26.0053C60.5976 25.602 61.2679 25.3911 62 25.3545C60.8798 25.2903 59.9361 24.8503 59.1599 24.0069C58.3837 23.1635 57.9956 22.1642 57.9956 21C57.9956 22.1642 57.6075 23.1635 56.8313 24.0069ZM81 25.3545C82.1114 25.2995 83.0551 24.8503 83.8313 24.0069C84.6075 23.1635 84.9956 22.1642 84.9956 21C84.9956 22.1642 85.3837 23.1635 86.1599 24.0069C86.9361 24.8503 87.8798 25.2903 89 25.3545C88.2679 25.3911 87.5976 25.602 86.9802 26.0053C86.3716 26.3995 85.8864 26.9312 85.5248 27.5913C85.172 28.2513 84.9956 28.9572 84.9956 29.7273C84.9956 28.563 84.6075 27.5546 83.8313 26.7112C83.0551 25.8587 82.1114 25.4095 81 25.3545ZM136 36.3545C137.111 36.2995 138.055 35.8503 138.831 35.0069C139.607 34.1635 139.996 33.1642 139.996 32C139.996 33.1642 140.384 34.1635 141.16 35.0069C141.936 35.8503 142.88 36.2903 144 36.3545C143.268 36.3911 142.598 36.602 141.98 37.0053C141.372 37.3995 140.886 37.9312 140.525 38.5913C140.172 39.2513 139.996 39.9572 139.996 40.7273C139.996 39.563 139.607 38.5546 138.831 37.7112C138.055 36.8587 137.111 36.4095 136 36.3545ZM101.831 49.0069C101.055 49.8503 100.111 50.2995 99 50.3545C100.111 50.4095 101.055 50.8587 101.831 51.7112C102.607 52.5546 102.996 53.563 102.996 54.7273C102.996 53.9572 103.172 53.2513 103.525 52.5913C103.886 51.9312 104.372 51.3995 104.98 51.0053C105.598 50.602 106.268 50.3911 107 50.3545C105.88 50.2903 104.936 49.8503 104.16 49.0069C103.384 48.1635 102.996 47.1642 102.996 46C102.996 47.1642 102.607 48.1635 101.831 49.0069Z"
-                    fill="currentColor"></path>
-                </svg>
-              </div>
-              <div class="theme-switch__circle-container">
-                <div class="theme-switch__sun-moon-container">
-                  <div class="theme-switch__moon">
-                    <div class="theme-switch__spot"></div>
-                    <div class="theme-switch__spot"></div>
-                    <div class="theme-switch__spot"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </label>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="site-nav__list">
+          <li><a href="#home" class="site-nav__link is-active" data-nav-target="home">Home</a></li>
+          <li><a href="#about" class="site-nav__link" data-nav-target="about">About</a></li>
+          <li><a href="#projects" class="site-nav__link" data-nav-target="projects">Projects</a></li>
+          <li><a href="#work" class="site-nav__link" data-nav-target="work">Work</a></li>
+          <li><a href="#certificate" class="site-nav__link" data-nav-target="certificate">Credentials</a></li>
+          <li><a href="#contact" class="site-nav__link" data-nav-target="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <a class="whatsapp-pill" target="_blank" rel="noreferrer" href="https://wa.me/917780531969?text=Hi"
+          aria-label="Chat on WhatsApp">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          </svg>
+          <span>Chat</span>
+        </a>
+
+        <!-- Editorial Monochrome Theme Switcher -->
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch color theme"
+          aria-pressed="false" title="Toggle Black / White theme">
+          <span class="theme-toggle__track">
+            <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+            </span>
+            <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              </svg>
+            </span>
+            <span class="theme-toggle__thumb" aria-hidden="true"></span>
+          </span>
+          <span class="theme-toggle__label" id="theme-toggle-label">Light</span>
+        </button>
+
+        <button type="button" class="menu-trigger" id="menu-trigger" aria-label="Open navigation menu"
+          aria-expanded="false" aria-controls="mobile-drawer">
+          <span class="menu-trigger__line"></span>
+          <span class="menu-trigger__line"></span>
         </button>
       </div>
-      <div class="header__main d-none d-md-block">
-        <ul class="header__links">
-          <li class="header__link-wrapper">
-            <a href="./index.html" class="header__link">
-              <svg class="site-icon" aria-hidden="true">
-                <use href="#icon-home"></use>
-              </svg>
-              <span class="nav-label">Home</span>
-            </a>
-          </li>
-          <li class="header__link-wrapper">
-            <a href="./index.html#about" class="header__link">
-              <svg class="site-icon" aria-hidden="true">
-                <use href="#icon-about"></use>
-              </svg>
-              <span class="nav-label">About</span>
-            </a>
-          </li>
-          <li class="header__link-wrapper">
-            <a href="./index.html#projects" class="header__link">
-              <svg class="site-icon" aria-hidden="true">
-                <use href="#icon-projects"></use>
-              </svg>
-              <span class="nav-label">Projects</span>
-            </a>
-          </li>
-          <li class="header__link-wrapper">
-            <a href="./index.html#work" class="header__link">
-              <svg class="site-icon" aria-hidden="true">
-                <use href="#icon-work"></use>
-              </svg>
-              <span class="nav-label">Work</span>
-            </a>
-          </li>
-          <li class="header__link-wrapper">
-            <a href="./index.html#certificate" class="header__link">
-              <svg class="site-icon" aria-hidden="true">
-                <use href="#icon-certificate"></use>
-              </svg>
-              <span class="nav-label">Certificates</span>
-            </a>
-          </li>
-          <li class="header__link-wrapper">
-            <a href="./index.html#contact" class="header__link">
-              <svg class="site-icon" aria-hidden="true">
-                <use href="#icon-contact"></use>
-              </svg>
-              <span class="nav-label">Contact</span>
-            </a>
-          </li>
-          <li>
-            <button class="btn d-none d-lg-inline">
-              <label class="theme-switch h-100 w-100">
-                <input id="switch-desktop" type="checkbox" class="theme-switch__checkbox" />
-                <div class="theme-switch__container">
-                  <div class="theme-switch__clouds"></div>
-                  <div class="theme-switch__stars-container">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 55" fill="none">
-                      <path fill-rule="evenodd" clip-rule="evenodd"
-                        d="M135.831 3.00688C135.055 3.85027 134.111 4.29946 133 4.35447C134.111 4.40947 135.055 4.85867 135.831 5.71123C136.607 6.55462 136.996 7.56303 136.996 8.72727C136.996 7.95722 137.172 7.25134 137.525 6.59129C137.886 5.93124 138.372 5.39954 138.98 5.00535C139.598 4.60199 140.268 4.39114 141 4.35447C139.88 4.2903 138.936 3.85027 138.16 3.00688C137.384 2.16348 136.996 1.16425 136.996 0C136.996 1.16425 136.607 2.16348 135.831 3.00688ZM31 23.3545C32.1114 23.2995 33.0551 22.8503 33.8313 22.0069C34.6075 21.1635 34.9956 20.1642 34.9956 19C34.9956 20.1642 35.3837 21.1635 36.1599 22.0069C36.9361 22.8503 37.8798 23.2903 39 23.3545C38.2679 23.3911 37.5976 23.602 36.9802 24.0053C36.3716 24.3995 35.8864 24.9312 35.5248 25.5913C35.172 26.2513 34.9956 26.9572 34.9956 27.7273C34.9956 26.563 34.6075 25.5546 33.8313 24.7112C33.0551 23.8587 32.1114 23.4095 31 23.3545ZM0 36.3545C1.11136 36.2995 2.05513 35.8503 2.83131 35.0069C3.6075 34.1635 3.99559 33.1642 3.99559 32C3.99559 33.1642 4.38368 34.1635 5.15987 35.0069C5.93605 35.8503 6.87982 36.2903 8 36.3545C7.26792 36.3911 6.59757 36.602 5.98015 37.0053C5.37155 37.3995 4.88644 37.9312 4.52481 38.5913C4.172 39.2513 3.99559 39.9572 3.99559 40.7273C3.99559 39.563 3.6075 38.5546 2.83131 37.7112C2.05513 36.8587 1.11136 36.4095 0 36.3545ZM56.8313 24.0069C56.0551 24.8503 55.1114 25.2995 54 25.3545C55.1114 25.4095 56.0551 25.8587 56.8313 26.7112C57.6075 27.5546 57.9956 28.563 57.9956 29.7273C57.9956 28.9572 58.172 28.2513 58.5248 27.5913C58.8864 26.9312 59.3716 26.3995 59.9802 26.0053C60.5976 25.602 61.2679 25.3911 62 25.3545C60.8798 25.2903 59.9361 24.8503 59.1599 24.0069C58.3837 23.1635 57.9956 22.1642 57.9956 21C57.9956 22.1642 57.6075 23.1635 56.8313 24.0069ZM81 25.3545C82.1114 25.2995 83.0551 24.8503 83.8313 24.0069C84.6075 23.1635 84.9956 22.1642 84.9956 21C84.9956 22.1642 85.3837 23.1635 86.1599 24.0069C86.9361 24.8503 87.8798 25.2903 89 25.3545C88.2679 25.3911 87.5976 25.602 86.9802 26.0053C86.3716 26.3995 85.8864 26.9312 85.5248 27.5913C85.172 28.2513 84.9956 28.9572 84.9956 29.7273C84.9956 28.563 84.6075 27.5546 83.8313 26.7112C83.0551 25.8587 82.1114 25.4095 81 25.3545ZM136 36.3545C137.111 36.2995 138.055 35.8503 138.831 35.0069C139.607 34.1635 139.996 33.1642 139.996 32C139.996 33.1642 140.384 34.1635 141.16 35.0069C141.936 35.8503 142.88 36.2903 144 36.3545C143.268 36.3911 142.598 36.602 141.98 37.0053C141.372 37.3995 140.886 37.9312 140.525 38.5913C140.172 39.2513 139.996 39.9572 139.996 40.7273C139.996 39.563 139.607 38.5546 138.831 37.7112C138.055 36.8587 137.111 36.4095 136 36.3545ZM101.831 49.0069C101.055 49.8503 100.111 50.2995 99 50.3545C100.111 50.4095 101.055 50.8587 101.831 51.7112C102.607 52.5546 102.996 53.563 102.996 54.7273C102.996 53.9572 103.172 53.2513 103.525 52.5913C103.886 51.9312 104.372 51.3995 104.98 51.0053C105.598 50.602 106.268 50.3911 107 50.3545C105.88 50.2903 104.936 49.8503 104.16 49.0069C103.384 48.1635 102.996 47.1642 102.996 46C102.996 47.1642 102.607 48.1635 101.831 49.0069Z"
-                        fill="currentColor"></path>
-                    </svg>
-                  </div>
-                  <div class="theme-switch__circle-container">
-                    <div class="theme-switch__sun-moon-container">
-                      <div class="theme-switch__moon">
-                        <div class="theme-switch__spot"></div>
-                        <div class="theme-switch__spot"></div>
-                        <div class="theme-switch__spot"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </label>
-            </button>
-          </li>
-        </ul>
-      </div>
     </div>
-    <span class="header__sm-menu mt-5 pt-5">
-      <div class="header__sm-menu-content">
-        <ul class="header__sm-menu-links">
-          <li class="header__sm-menu-link">
-            <a href="./index.html#home">
-              <svg class="site-icon" aria-hidden="true">
-                <use href="#icon-home"></use>
-              </svg>
-              <span>Home</span>
-            </a>
-          </li>
-
-          <li class="header__sm-menu-link">
-            <a href="./index.html#about">
-              <svg class="site-icon" aria-hidden="true">
-                <use href="#icon-about"></use>
-              </svg>
-              <span>About</span>
-            </a>
-          </li>
-
-          <li class="header__sm-menu-link">
-            <a href="./index.html#projects">
-              <svg class="site-icon" aria-hidden="true">
-                <use href="#icon-projects"></use>
-              </svg>
-              <span>Projects</span>
-            </a>
-          </li>
-          <li class="header__sm-menu-link">
-            <a href="./index.html#work">
-              <svg class="site-icon" aria-hidden="true">
-                <use href="#icon-work"></use>
-              </svg>
-              <span>Work</span>
-            </a>
-          </li>
-          <li class="header__sm-menu-link">
-            <a href="./index.html#certificate">
-              <svg class="site-icon" aria-hidden="true">
-                <use href="#icon-certificate"></use>
-              </svg>
-              <span>Certificates</span>
-            </a>
-          </li>
-          <li class="header__sm-menu-link">
-            <a href="./index.html#contact">
-              <svg class="site-icon" aria-hidden="true">
-                <use href="#icon-contact"></use>
-              </svg>
-              <span>Contact</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </span>
   </header>
 
-  <section id="home" class="home-hero">
-    <div class="container-fluid">
-      <div class="row d-flex flex-row justify-content-center ps-0 pe-0 p-md-3">
-        <div class="row d-flex flex-row justify-content-center w-100">
-          <div class="col-12 col-md-6 col-lg-6 text-left align-self-center pt-0 order-2 order-md-1">
-            <p class="hero-eyebrow animate-fade-in">Full Stack Developer & Mobile App Developer</p>
-            <h2 class="heading heading-sec heading-sec__mb-med">
-              <span class="heading-sec__main text-capitalize animate-fade-in">
-                I'm Sai <span class="d-none d-md-inline">Ganesh</span>
-              </span>
-              <span class="heading-sec__main text-capitalize mb-5 animate-fade-in">
-                Full Stack Developer
-              </span>
-            </h2>
-            <p class="hero-intro animate-slide-in">
-              I build polished MERN, React Native, and AI-powered products with a focus on fast interfaces,
-              practical automation, and clean user experiences.
-            </p>
-            <div class="hero-actions animate-slide-in">
-              <div></div>
-              <a href="#projects" class="hero-action hero-action--primary">View Projects</a>
-              <a href="https://drive.google.com/file/d/1g0z1gaw2E50F0WxGUlNm__awh5h2LsYj/view?usp=sharing"
-                class="hero-action hero-action--secondary" target="_blank" rel="noreferrer">Resume</a>
-              <span class="pl-5 mt-0 pt-0">
-                <ul class="example-2 mt-0 ul-in-hero">
-                  <li class="icon-content">
-                    <a href="https://www.linkedin.com/in/pvsaiganesh/" aria-label="LinkedIn" data-social="linkedin"
-                      target="_blank" rel="noreferrer">
-                      <div class="filled"></div>
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                        class="bi bi-linkedin" viewBox="0 0 16 16" xml:space="preserve">
-                        <path
-                          d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"
-                          fill="currentColor"></path>
-                      </svg>
-                    </a>
-                    <div class="tooltip">LinkedIn</div>
-                  </li>
-                  <li class="icon-content">
-                    <a href="https://github.com/pvsaiganesh" aria-label="GitHub" data-social="github" target="_blank"
-                      rel="noreferrer">
-                      <div class="filled"></div>
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                        class="bi bi-github" viewBox="0 0 16 16" xml:space="preserve">
-                        <path
-                          d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"
-                          fill="currentColor"></path>
-                      </svg>
-                    </a>
-                    <div class="tooltip">GitHub</div>
-                  </li>
-                  <!-- <li class="icon-content">
-    <a
-      href="https://www.instagram.com/"
-      aria-label="Instagram"
-      data-social="instagram"
-    >
-      <div class="filled"></div>
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="16"
-        height="16"
-        fill="currentColor"
-        class="bi bi-instagram"
-        viewBox="0 0 16 16"
-        xml:space="preserve"
-      >
-        <path
-          d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"
-          fill="currentColor"
-        ></path>
-      </svg>
-    </a>
-    <div class="tooltip">Instagram</div>
-  </li> -->
-                  <!-- <li class="icon-content">
-    <a href="https://youtube.com/" aria-label="Youtube" data-social="youtube">
-      <div class="filled"></div>
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="16"
-        height="16"
-        fill="currentColor"
-        class="bi bi-youtube"
-        viewBox="0 0 16 16"
-        xml:space="preserve"
-      >
-        <path
-          d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"
-          fill="currentColor"
-        ></path>
-      </svg>
-    </a>
-    <div class="tooltip">Youtube</div>
-  </li> -->
-                </ul>
-              </span>
-            </div>
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer__inner container">
+      <div class="mobile-drawer__eyebrow">Navigation</div>
+      <ul class="mobile-drawer__links">
+        <li><a href="#home" class="mobile-drawer__link"><span class="mono-idx">01</span><span>Home</span></a></li>
+        <li><a href="#about" class="mobile-drawer__link"><span class="mono-idx">02</span><span>About &amp; Skills</span></a></li>
+        <li><a href="#projects" class="mobile-drawer__link"><span class="mono-idx">03</span><span>Projects</span></a></li>
+        <li><a href="#work" class="mobile-drawer__link"><span class="mono-idx">04</span><span>Work Experience</span></a></li>
+        <li><a href="#certificate" class="mobile-drawer__link"><span class="mono-idx">05</span><span>Credentials</span></a></li>
+        <li><a href="#contact" class="mobile-drawer__link"><span class="mono-idx">06</span><span>Contact</span></a></li>
+      </ul>
+      <div class="mobile-drawer__footer">
+        <a href="https://www.linkedin.com/in/pvsaiganesh/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="https://github.com/pvsaiganesh" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://wa.me/917780531969?text=Hi" target="_blank" rel="noreferrer">WhatsApp</a>
+        <a href="https://drive.google.com/file/d/1g0z1gaw2E50F0WxGUlNm__awh5h2LsYj/view?usp=sharing" target="_blank"
+          rel="noreferrer">Resume</a>
+      </div>
+    </div>
+  </div>
 
-
-            <div class="hero-metrics animate-slide-in" aria-label="Portfolio highlights">
-              <div class="hero-metric">
-                <strong>3+</strong>
-                <span>Years Experience</span>
-              </div>
-              <div class="hero-metric">
-                <strong>2+</strong>
-                <span>Featured Builds</span>
-              </div>
-              <div class="hero-metric">
-                <strong>AI</strong>
-                <span>Product Focus</span>
-              </div>
-            </div>
-            <style>
-              .animate-fade-in {
-                opacity: 0;
-                animation: fadeIn 1s ease-in forwards;
-              }
-
-              .animate-slide-in {
-                opacity: 0;
-                transform: translateY(30px);
-                animation: slideIn 1s 0.7s cubic-bezier(0.23, 1, 0.32, 1) forwards;
-                display: inline-block;
-              }
-
-              @keyframes fadeIn {
-                to {
-                  opacity: 1;
-                }
-              }
-
-              @keyframes slideIn {
-                to {
-                  opacity: 1;
-                  transform: translateY(0);
-                }
-              }
-            </style>
-
-            <div></div>
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero__grid-bg" aria-hidden="true"></div>
+      <div class="container hero__layout">
+        <div class="hero__content">
+          <div class="hero__eyebrow reveal-hero">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Full Stack Developer &amp; Mobile App Engineer</span>
           </div>
-          <div class="col-12 col-md-6 col-lg-5 order-1 order-md-2 hero-visual align-self-center">
-            <div class="hero-portrait-card">
-              <img src="./assets/sai.png" alt="Sai Ganesh" class="hero-portrait" />
-              <!-- <div class="hero-status-card">
-              <span class="hero-status-dot"></span>
-              <span>Full Stack Developer</span>
-            </div> -->
-            </div>
-            <div class="hero-pill-row">
-              <span class="hero-pill">Full Stack</span>
-              <span class="hero-pill">MERN</span>
-              <span class="hero-pill">React Native</span>
-            </div>
-          </div>
-        </div>
-        <!-- <div class="intro container-fluid">
-        <div class="row">
-          <div class="col-12 d-flex flex-column justify-content-center align-middle">
-            <h1 class="heading-primary">Hey, My name is SAI GANESH</h1>
-            <div class="home-hero__info">
-              
-            </div>
-            <div class="home-hero__cta">
-              <a href="./#projects" class="btn btn-light btn--bg p-3">
-                <img
-                  height="60px"
-                  width="60px"
-                  src="../assets/png/project.png"
-                />
+
+          <h1 class="hero__title reveal-hero">
+            <span class="hero__name">P V Sai Ganesh</span>
+            <span class="hero__headline">
+              Engineering <em class="serif-italic">refined</em> web &amp; mobile products.
+            </span>
+          </h1>
+
+          <p class="hero__lead reveal-hero">
+            I build resilient MERN, React Native, and AI-powered applications with a focus on fast interfaces,
+            practical automation, and serene user experiences.
+          </p>
+
+          <div class="hero__actions reveal-hero">
+            <a href="#projects" class="btn-mono btn-mono--primary">
+              <span>Explore Projects</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="https://drive.google.com/file/d/1g0z1gaw2E50F0WxGUlNm__awh5h2LsYj/view?usp=sharing" target="_blank"
+              rel="noreferrer" class="btn-mono btn-mono--secondary">
+              <span>Resume</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
+            </a>
+
+            <div class="hero__socials" aria-label="Social profiles">
+              <a href="https://www.linkedin.com/in/pvsaiganesh/" target="_blank" rel="noreferrer" class="social-icon-btn"
+                aria-label="LinkedIn">
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z" />
+                </svg>
+              </a>
+              <a href="https://github.com/pvsaiganesh" target="_blank" rel="noreferrer" class="social-icon-btn"
+                aria-label="GitHub">
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8" />
+                </svg>
               </a>
             </div>
           </div>
-        </div>
-      </div>
-      <div class="home-hero__socials">
-        <div class="home-hero__social">
-          <a
-            target="_blank"
-            href="https://www.linkedin.com/in/pvsaiganesh/"
-            class="home-hero__social-icon-link"
-          >
-            <img
-              src="./assets/png/linkedin-ico.png"
-              alt="icon"
-              class="home-hero__social-icon"
-            />
-          </a>
-        </div>
-        <div class="home-hero__social">
-          <a
-            target="_blank"
-            href="https://github.com/pvsaiganesh"
-            class="home-hero__social-icon-link"
-          >
-            <img
-              src="./assets/png/github-ico.png"
-              alt="icon"
-              class="home-hero__social-icon"
-            />
-          </a>
-        </div>
-         <div class="home-hero__social">
-          <a href="#" class="home-hero__social-icon-link">
-            <img
-              src="./assets/png/twitter-ico.png"
-              alt="icon"
-              class="home-hero__social-icon"
-            />
-          </a>
-        </div>
-        <div class="home-hero__social">
-          <a
-            target="_blank"
-            href="https://www.youtube.com/@pvsaiganesh"
-            class="home-hero__social-icon-link"
-          >
-            <img
-              src="./assets/png/yt-ico.png"
-              alt="icon"
-              class="home-hero__social-icon"
-            />
-          </a>
-        </div>
-        <div class="home-hero__social">
-          <a
-          target="_blank"
-            href="#"
-            class="home-hero__social-icon-link home-hero__social-icon-link--bd-none"
-          >
-            <img
-              src="./assets/png/insta-ico.png"
-              alt="icon"
-              class="home-hero__social-icon"
-            />
-          </a>
-        </div> 
-      </div>
-      <div class="home-hero__mouse-scroll-cont">
-        <div class="mouse"></div>
-      </div> -->
-        <!-- <button >
-        <input id="switch" type="checkbox"/>
-<div class="app d-flex flex-row justify-content-center">
-  <div class="body">
-    
-    <div class="phone">
-    
-       <div class="menu">
-        <div class="time">4:20</div>
-        <div class="icons">
-          <div class="network"></div>
-          <div class="battery"></div>
-        </div>
-      </div> 
-    
-      <div class="content">
-         <label  onclick="toggleDarkMode()" for="switch">
-          <div class="toggle"></div>
-          <div  class="names">
-            <p  class="light">Light</p>
-            <p  class="dark">Dark</p>
+
+          <div class="hero__metrics reveal-hero" aria-label="Portfolio highlights">
+            <div class="metric-item">
+              <strong class="metric-item__value">3+</strong>
+              <span class="metric-item__label">Years Experience</span>
+            </div>
+            <div class="metric-item">
+              <strong class="metric-item__value">MERN &amp; RN</strong>
+              <span class="metric-item__label">Web &amp; Mobile Stack</span>
+            </div>
+            <div class="metric-item">
+              <strong class="metric-item__value">AI</strong>
+              <span class="metric-item__label">Product Focus</span>
+            </div>
           </div>
-        </label>
-        <div class="circle pt-5">
-          <div class="crescent"></div>
         </div>
-       
-       
-        
-       </div>
+
+        <div class="hero__visual reveal-hero">
+          <div class="portrait-frame">
+            <div class="portrait-frame__stage">
+              <img src="./assets/sai.png" alt="Portrait of P V Sai Ganesh" class="portrait-frame__img" />
+            </div>
+            <div class="portrait-frame__caption">
+              <span class="portrait-frame__role">Full Stack &amp; Mobile</span>
+              <span class="portrait-frame__location">Hyderabad, IN</span>
+            </div>
+          </div>
+
+          <div class="discipline-strip" aria-label="Core disciplines">
+            <span class="discipline-pill">Full Stack</span>
+            <span class="discipline-pill">MERN</span>
+            <span class="discipline-pill">React Native</span>
+            <span class="discipline-pill">TypeScript</span>
+          </div>
+        </div>
       </div>
-      
-    </div>
-  </button> -->
-        <!-- <div class="mt-0 p-1 pe-2 d-flex flex-row justify-content-center social"> -->
-        <!-- <span class="heading-sec__sub text-dark"></span> -->
-        <!-- <a
-        class="pl-2"
-        target="_blank"
-        rel="noreferrer"
-        href="https://www.linkedin.com/in/pvsaiganesh/"
-      >
-        <img
-          class="main-footer__icon menu-icon"
-          src="./assets/png/linkedin.png"
-          alt="icon"
-        />
-      </a> -->
-        <!-- <a
-        class="pl-2"
-        target="_blank"
-        rel="noreferrer"
-        href="https://github.com/pvsaiganesh"
-      >
-        <img
-          class="main-footer__icon menu-icon"
-          src="./assets/png/github.png"
-          alt="icon"
-        />
-      </a> -->
-        <!-- <a
-        class="p-2"
-        target="_blank"
-        rel="noreferrer"
-        href="https://wa.me/917780531969?text=Hi"
-      >
-        <img
-          class="main-footer__icon menu-icon"
-          src="./assets/png/whatsapp.png"
-          alt="icon"
-        />
-      </a> -->
-        <!-- <a
-        class="pl-2"
-        target="_blank"
-        rel="noreferrer"
-        href="https://leetcode.com/u/ipvsaiganesh/"
-      >
-        <img
-          class="main-footer__icon menu-icon"
-          src="./assets/png/code.png"
-          alt="icon"
-        />
-      </a> -->
-        <!-- <a target="_blank" rel="noreferrer" href="https://x.com/ipvsaiganesh">
-        <img
-          class="main-footer__icon menu-icon"
-          src="./assets/png/twitter.png"
-          alt="icon"
-        />
-      </a> -->
-        <!-- <a
-          target="_blank"
-          rel="noreferrer"
-          href="https://www.youtube.com/@pvsaiganesh"
-        >
-          <img
-            class="main-footer__icon"
-            src="./assets/png/yt-ico.png"
-            alt="icon"
-          />
-        </a>
-        <a
-          target="_blank"
-          rel="noreferrer"
-          href="https://www.instagram.com/ipvsaiganesh"
-        >
-          <img
-            class="main-footer__icon main-footer__icon--mr-none"
-            src="./assets/png/insta-ico.png"
-            alt="icon"
-          />
-        </a> -->
-        <!-- </div> -->
-        <section id="about" class="about sec-pad main-container">
-          <h2 class="heading heading-sec heading-sec__mb-med">
-            <span class="heading-sec__main">About Me</span>
-            <span class="heading-sec__sub">
-              I'm an Full Stack Developer with a passion for problem-solving
-              and a knack for creating efficient and innovative software
-              solutions.I specialize in React.js Development. Feel free to
-              explore my portfolio to see the projects I've worked on.
-            </span>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+        <span class="scroll-cue__line"></span>
+        <span class="scroll-cue__text">Scroll</span>
+      </a>
+    </section>
+
+    <!-- Section 01: About, Skills & Timeline -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-header__index">01 / Profile</span>
+          <h2 class="section-header__title">
+            About &amp; <em class="serif-italic">Craft</em>
           </h2>
-          <!-- <section id="timeline" class="about sec-pad"></section> -->
-          <div class="about__content">
-            <div class="about__content-main">
-              <div class="about__content-details">
-                <div class="about__content-skills">
-                  <h3 class="about__content-title button-placement">
-                    My Skills
-                  </h3>
-
-                  <div class="skills skills-enhanced">
-                    <div class="skills__skill skill-card">
-                      <img class="skill-icon" src="./assets/png/typescript.png" alt="TypeScript" />
-                      <span class="skill-label">TypeScript</span>
-                    </div>
-                    <div class="skills__skill skill-card">
-                      <img class="skill-icon" src="./assets/png/django.png" alt="Django" />
-                      <span class="skill-label">Django</span>
-                    </div>
-                    <div class="skills__skill skill-card">
-                      <img class="skill-icon" src="./assets/png/claudecode.png" alt="Claude" />
-                      <span class="skill-label">Claude Code</span>
-                    </div>
-                    <div class="skills__skill skill-card">
-                      <img class="skill-icon" src="./assets/svg/mongodb.svg" alt="MongoDB" />
-                      <span class="skill-label">MongoDB</span>
-                    </div>
-                    <div class="skills__skill skill-card">
-                      <img class="skill-icon" src="./assets/svg/expressjs.svg" alt="Express.js" />
-                      <span class="skill-label">Express.js</span>
-                    </div>
-                    <div class="skills__skill skill-card">
-                      <img class="skill-icon" src="./assets/svg/react-native.svg" alt="React Native" />
-                      <span class="skill-label">React Native</span>
-                    </div>
-                    <div class="skills__skill skill-card">
-                      <img class="skill-icon" src="./assets/svg/react.svg" alt="React.js" />
-                      <span class="skill-label">React.js</span>
-                    </div>
-                    <div class="skills__skill skill-card">
-                      <img class="skill-icon" src="./assets/svg/nodejs.svg" alt="Node.js" />
-                      <span class="skill-label">Node.js</span>
-                    </div>
-                    <div class="skills__skill skill-card">
-                      <img class="skill-icon" src="./assets/svg/html-1.svg" alt="HTML5" />
-                      <span class="skill-label">HTML5</span>
-                    </div>
-                    <div class="skills__skill skill-card">
-                      <img class="skill-icon" src="./assets/svg/css-3.svg" alt="CSS3" />
-                      <span class="skill-label">CSS3</span>
-                    </div>
-                    <div class="skills__skill skill-card">
-                      <img class="skill-icon" src="./assets/svg/logo-javascript.svg" alt="JavaScript" />
-                      <span class="skill-label">JavaScript</span>
-                    </div>
-                    <div class="skills__skill skill-card">
-                      <img class="skill-icon" src="./assets/svg/sass-1.svg" alt="Sass" />
-                      <span class="skill-label">Sass</span>
-                    </div>
-                    <div class="skills__skill skill-card">
-                      <img class="skill-icon" src="./assets/svg/git-icon.svg" alt="Git" />
-                      <span class="skill-label">Git</span>
-                    </div>
-                    <div class="skills__skill skill-card">
-                      <img class="skill-icon" src="./assets/svg/redux.svg" alt="Redux" />
-                      <span class="skill-label">Redux</span>
-                    </div>
-                    <div class="skills__skill skill-card">
-                      <img class="skill-icon" src="./assets/svg/python-5.svg" alt="Python" />
-                      <span class="skill-label">Python</span>
-                    </div>
-                    <div class="skills__skill skill-card">
-                      <img class="skill-icon" src="./assets/svg/visual-studio-code-1.svg" alt="VS Code" />
-                      <span class="skill-label">VS Code</span>
-                    </div>
-                    <div class="skills__skill skill-card">
-                      <img class="skill-icon" src="./assets/svg/google-g-2015.svg" alt="Google" />
-                      <span class="skill-label">Google</span>
-                    </div>
-                    <div class="skills__skill skill-card">
-                      <img class="skill-icon" src="./assets/png/postgre.png" alt="Google" />
-                      <span class="skill-label">Postgres SQL</span>
-                    </div>
-
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <style>
-            .skills-enhanced {
-              display: flex;
-              flex-wrap: wrap;
-              gap: 1.2rem;
-              justify-content: flex-start;
-              margin-top: 1.5rem;
-            }
-
-            .skill-card {
-              background: #fff;
-              border-radius: 14px;
-              box-shadow: 0 2px 12px rgba(26, 115, 232, 0.07),
-                0 1.5px 4px rgba(26, 115, 232, 0.04);
-              display: flex;
-              flex-direction: column;
-              align-items: center;
-              padding: 1.1rem 1.3rem 0.7rem 1.3rem;
-              min-width: 110px;
-              max-width: 120px;
-              transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
-              border: 1px solid #e8f0fe;
-            }
-
-            .skill-card:hover {
-              transform: translateY(-4px) scale(1.04);
-              box-shadow: 0 6px 24px rgba(26, 115, 232, 0.15),
-                0 2px 8px rgba(26, 115, 232, 0.1);
-              border-color: #a8c7fa;
-            }
-
-            .skill-icon {
-              width: 44px;
-              height: 44px;
-              margin-bottom: 0.7rem;
-              object-fit: contain;
-              filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.04));
-            }
-
-            .skill-label {
-              font-size: 1rem;
-              color: #1e293b;
-              font-weight: 500;
-              letter-spacing: 0.01em;
-              margin-bottom: 0.2rem;
-              text-align: center;
-              word-break: break-word;
-            }
-
-            @media (max-width: 600px) {
-              .skills-enhanced {
-                gap: 0.7rem;
-                justify-content: center;
-              }
-
-              .skill-card {
-                min-width: 90px;
-                max-width: 100px;
-                padding: 0.8rem 0.7rem 0.5rem 0.7rem;
-              }
-
-              .skill-icon {
-                width: 34px;
-                height: 34px;
-              }
-
-              .skill-label {
-                font-size: 0.92rem;
-              }
-            }
-          </style>
-          <br />
-          <br />
-          <br />
-
-          <br />
-          <!-- </section> -->
-        </section>
-        <div>
-          <h3 class="about__content-title button-placement">My timeline</h3>
-          <ul class="timeline">
-            <!-- Item 1 -->
-            <li>
-              <div class="direction-r">
-                <div class="flag-wrapper">
-                  <span class="hexa"></span>
-                  <span class="flag">St Paul’s High School</span>
-                  <span class="time-wrapper"><span class="time">2013</span></span>
-                </div>
-                <div class="desc">
-                  School of Secondary Education - CGPA :
-                  <strong>9.0/10.0</strong>
-                </div>
-              </div>
-            </li>
-
-            <!-- Item 2 -->
-            <li>
-              <div class="direction-l">
-                <div class="flag-wrapper">
-                  <span class="hexa"></span>
-                  <span class="flag">Narayana Junior College</span>
-                  <span class="time-wrapper"><span class="time">2015</span></span>
-                </div>
-                <div class="desc">
-                  Board of Intermediate Education - CGPA :
-                  <strong>94.4/100.0</strong>
-                </div>
-              </div>
-            </li>
-            <li>
-              <div class="direction-r">
-                <div class="flag-wrapper">
-                  <span class="hexa"></span>
-                  <span class="flag">NxtWave Pvt. Ltd.</span>
-                  <span class="time-wrapper"><span class="time">2022</span></span>
-                </div>
-                <div class="desc">
-                  Apprenticeship (MERN Stack Development)
-                </div>
-              </div>
-            </li>
-            <!-- Item 3 -->
-            <li>
-              <div class="direction-l">
-                <div class="flag-wrapper">
-                  <span class="hexa"></span>
-                  <span class="flag">JNTU</span>
-                  <span class="time-wrapper"><span class="time">2021</span></span>
-                </div>
-                <div class="desc">
-                  Bachelor of Technology in Computer Science
-                </div>
-              </div>
-            </li>
-
-            <li>
-              <div class="direction-r">
-                <div class="flag-wrapper">
-                  <span class="hexa"></span>
-                  <span class="flag">Helical IT Solutions Pvt. Ltd.</span>
-                  <span class="time-wrapper"><span class="time">2023</span></span>
-                </div>
-                <div class="desc">
-                  Frontend Developer in Helical IT Solutions Pvt Ltd, based
-                  out of Hyderabad, India, is an IT company specializing in
-                  Data Warehousing, Business Intelligence, and Big Data
-                  Analytics Services.
-                </div>
-              </div>
-            </li>
-            <li>
-              <div class="direction-l">
-                <div class="flag-wrapper">
-                  <span class="hexa"></span>
-                  <span class="flag">Vasmi Group</span>
-                  <span class="time-wrapper"><span class="time">2024</span></span>
-                </div>
-                <div class="desc">
-                  Developing MERN applications based on Figma design
-                </div>
-              </div>
-            </li>
-            <li>
-              <div class="direction-r">
-                <div class="flag-wrapper">
-                  <span class="hexa"></span>
-                  <span class="flag">Keyutech Pvt. Lmt.</span>
-                  <span class="time-wrapper"><span class="time">2026</span></span>
-                </div>
-                <div class="desc">
-                  Worked as Mobile Application Developer building Android applications using React Native and Expo, focusing on creating
-                  user-friendly interfaces and seamless performance across devices.
-                </div>
-              </div>
-            </li>
-          </ul>
-        </div>
-        <section id="projects" class="projects sec-pad">
-          <div class="main-container">
-            <h2 class="heading heading-sec heading-sec__mb-bg">
-              <span class="heading-sec__main">Projects</span>
-              <span class="heading-sec__sub">
-                Explore the various products, mobile applications, and web builds I've developed.
-              </span>
-            </h2>
-
-            <div class="projects__content">
-
-              <!-- 1. Classy - Lucky Draw App -->
-              <!-- Recurrly - React Native (Clerk + Expo 56) -->
-              <div class="portfolio-card">
-                <div class="portfolio-card__showcase portfolio-card__showcase--app-frame">
-                  <video class="project-video" controls preload="metadata">
-                    <source src="./assets/recurrlyvideo.mov" type="video/quicktime" />
-                    Your browser does not support the video tag.
-                  </video>
-                </div>
-                <div class="portfolio-card__details">
-                  <div class="portfolio-card__eyebrow">Mobile App • React Native</div>
-                  <h3 class="portfolio-card__title">Recurrly</h3>
-                  <div class="portfolio-card__timeline">Expo SDK 56 • Clerk SDK</div>
-                  <p class="portfolio-card__desc">
-                    A React Native application demonstrating a subscription/video flow using Expo SDK 56 and
-                    authentication via Clerk. Includes polished mobile UI and secure auth integration.
-                  </p>
-                  <div class="portfolio-card__tech-list">
-                    <span class="tech-badge">React Native</span>
-                    <span class="tech-badge">Expo SDK 56</span>
-                    <span class="tech-badge">Clerk SDK</span>
-                    <span class="tech-badge">Auth</span>
-                  </div>
-                  <div class="action-btn-group">
-              
-                    <a href="https://drive.google.com/file/d/1sif97Rp8G4kraP4PvVm76XzoqSTytcuM/view?usp=sharing"
-                      class="action-btn">APK</a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- 1. Classy - Lucky Draw App -->
-              <div class="portfolio-card">
-                <div class="portfolio-card__showcase portfolio-card__showcase--app-frame">
-                  <video class="project-video" controls preload="metadata">
-                    <source src="./assets/classy-app.mp4" type="video/mp4" />
-                    Your browser does not support the video tag.
-                  </video>
-                </div>
-                <div class="portfolio-card__details">
-                  <div class="portfolio-card__eyebrow">Android App • Expo</div>
-                  <h3 class="portfolio-card__title">Classy - Lucky Draw App</h3>
-                  <p class="portfolio-card__desc">
-                    A feature-rich, high-performance Android mobile application built with React Native and Expo to
-                    coordinate lucky draws, raffle management, and transparent prize distribution.
-                  </p>
-                  <div class="portfolio-card__tech-list">
-                    <span class="tech-badge">React Native</span>
-                    <span class="tech-badge">Expo</span>
-                    <span class="tech-badge">Android Dev</span>
-                    <span class="tech-badge">Flexbox</span>
-                    <span class="tech-badge">Mobile UI</span>
-                  </div>
-                  <div class="action-btn-group">
-                    <a href="https://github.com/pvsaiganesh/Classy-App" target="_blank" rel="noreferrer"
-                      class="action-btn action-btn--primary">
-                      <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
-                        <path
-                          d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8" />
-                      </svg>
-                      <span>GitHub Source</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- 2. Jobs Portal -->
-              <!-- <div class="portfolio-card">
-                <div class="portfolio-card__showcase">
-                  <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center p-3"
-                    style="gap: 1.5rem;">
-                    <div class="portfolio-card__screenshots-grid">
-                      <img src="./assets/jpeg/screenshot-jobs-portal-1.jpg" alt="Jobs App Screenshot 1"
-                        loading="lazy" />
-                      <img src="./assets/jpeg/screenshot-jobs-portal-2.jpg" alt="Jobs App Screenshot 2"
-                        loading="lazy" />
-                      <img src="./assets/jpeg/screenshot-jobs-portal-3.jpg" alt="Jobs App Screenshot 3"
-                        loading="lazy" />
-                      <img src="./assets/jpeg/screenshot-jobs-portal-4.jpg" alt="Jobs App Screenshot 4"
-                        loading="lazy" />
-                    </div>
-                    <video class="project-video project-video--mobile-demo" controls preload="metadata"
-                      style="max-height: 200px; max-width: 90%; border-radius: 8px;">
-                      <source src="./assets/jsm-jobs-portal-video.mp4" type="video/mp4" />
-                      Your browser does not support the video tag.
-                    </video>
-                  </div>
-                </div>
-                <div class="portfolio-card__details">
-                  <div class="portfolio-card__eyebrow">Mobile App • React Native</div>
-                  <h3 class="portfolio-card__title">Jobs Portal - Android App</h3>
-                  <p class="portfolio-card__desc">
-                    A gorgeous mobile application enabling candidates to search tech jobs, apply advanced filters,
-                    explore active postings, and quickly apply directly through their mobile devices.
-                  </p>
-                  <div class="portfolio-card__tech-list">
-                    <span class="tech-badge">React Native</span>
-                    <span class="tech-badge">Expo SDK</span>
-                    <span class="tech-badge">REST APIs</span>
-                    <span class="tech-badge">JSON Integration</span>
-                    <span class="tech-badge">Mobile UI/UX</span>
-                  </div>
-                  <div class="action-btn-group">
-                    <a href="https://github.com/pvsaiganesh/JSM-Jobs-Portal" target="_blank" rel="noreferrer"
-                      class="action-btn action-btn--primary">
-                      <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
-                        <path
-                          d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8" />
-                      </svg>
-                      <span>GitHub Source</span>
-                    </a>
-                  </div>
-                </div>
-              </div> -->
-
-              <!-- 3. Spotify Clone -->
-              <div class="portfolio-card">
-                <div class="portfolio-card__showcase">
-                  <img src="./assets/png/spotify.png" alt="Spotify Clone Dashboard" loading="lazy" />
-                </div>
-                <div class="portfolio-card__details">
-                  <div class="portfolio-card__eyebrow">Web App • Frontend</div>
-                  <h3 class="portfolio-card__title">Spotify Music Player</h3>
-                  <p class="portfolio-card__desc">
-                    A fully interactive Spotify dashboard player replica. Implements core features like secure
-                    authentication, music playback, active browsing of global playlists, and robust track search.
-                  </p>
-                  <div class="portfolio-card__tech-list">
-                    <span class="tech-badge">React.js</span>
-                    <span class="tech-badge">Redux</span>
-                    <span class="tech-badge">CSS Grid</span>
-                    <span class="tech-badge">REST APIs</span>
-                    <span class="tech-badge">Authentication</span>
-                  </div>
-                  <div class="action-btn-group">
-                    <a href="https://pvsgspotify.ccbp.tech/" target="_blank" rel="noreferrer"
-                      class="action-btn action-btn--primary">
-                      <span>Launch Live Demo</span>
-                      <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
-                        <path fill-rule="evenodd"
-                          d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5" />
-                        <path fill-rule="evenodd"
-                          d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z" />
-                      </svg>
-                    </a>
-                  </div>
-                  <div class="action-btn__meta">
-                    🔐 <strong>Demo Account Info:</strong><br />
-                    Username: <code>rahul</code> &bull; Password: <code>rahul@2021</code>
-                  </div>
-                </div>
-              </div>
-
-              <!-- 4. Whatsapp Clone -->
-              <div class="portfolio-card">
-                <div class="portfolio-card__showcase">
-                  <img src="./assets/jpeg/whatsapp-clone.jpg" alt="WhatsApp Web Interface" loading="lazy" />
-                </div>
-                <div class="portfolio-card__details">
-                  <div class="portfolio-card__eyebrow">Web App • Chat UI</div>
-                  <h3 class="portfolio-card__title">WhatsApp Web Clone</h3>
-                  <p class="portfolio-card__desc">
-                    A beautiful, interactive web chat frontend styled precisely after the WhatsApp Web interface.
-                    Focuses on fluid responsive transitions, clean search filters, and standard chat views.
-                  </p>
-                  <div class="portfolio-card__tech-list">
-                    <span class="tech-badge">HTML5</span>
-                    <span class="tech-badge">CSS Flexbox</span>
-                    <span class="tech-badge">Vanilla JS</span>
-                    <span class="tech-badge">Local Storage</span>
-                    <span class="tech-badge">Mobile Responsive</span>
-                  </div>
-                  <div class="action-btn-group">
-                    <a href="https://sunny-babka-977efc.netlify.app" target="_blank" rel="noreferrer"
-                      class="action-btn action-btn--primary">
-                      <span>Launch Web App</span>
-                      <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
-                        <path fill-rule="evenodd"
-                          d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5" />
-                        <path fill-rule="evenodd"
-                          d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z" />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="work" class="about sec-pad main-container">
-          <div class="pad-md">
-            <h2 class="heading heading-sec heading-sec__mb-bg">
-              <span class="heading-sec__main">Work Experience</span>
-              <span class="heading-sec__sub">
-                Explore the innovative solutions I've developed, where technology meets real-world application.
-              </span>
-            </h2>
-
-            <div class="projects__content">
-
-              <!-- 1. Helical IT Solutions -->
-              <div class="portfolio-card">
-                <div class="portfolio-card__showcase">
-                  <img src="./assets/png/Dashboard-Designer-Version-5.0-10.png" alt="Helical Insight 5.0"
-                    loading="lazy" />
-                </div>
-                <div class="portfolio-card__details">
-                  <div class="portfolio-card__eyebrow">Frontend Developer</div>
-                  <h3 class="portfolio-card__title">Helical IT Solutions</h3>
-                  <div class="portfolio-card__timeline">Aug 2021 - Jul 2023</div>
-                  <p class="portfolio-card__desc">
-                    Designed and developed the brand new Dashboard Designer module (Version 5.0) for Helical Insight—a
-                    robust enterprise-grade business intelligence and data visualization platform. Implemented advanced
-                    drag-and-drop dashboard grids, interactive widget panels, and custom visualizations.
-                  </p>
-                  <div class="portfolio-card__tech-list">
-                    <span class="tech-badge">React.js</span>
-                    <span class="tech-badge">Redux</span>
-                    <span class="tech-badge">HTML5/CSS3</span>
-                    <span class="tech-badge">Data Viz</span>
-                    <span class="tech-badge">Bootstrap</span>
-                  </div>
-                  <div class="action-btn-group">
-                    <a href="https://www.helicalinsight.com/dashboard-designer-version-5-0-getting-started"
-                      target="_blank" rel="noreferrer" class="action-btn action-btn--primary">
-                      <span>Explore Module Docs</span>
-                      <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
-                        <path fill-rule="evenodd"
-                          d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5" />
-                        <path fill-rule="evenodd"
-                          d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z" />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- 2. Vasmi Group -->
-              <div class="portfolio-card">
-                <div class="portfolio-card__showcase">
-                  <img src="./assets/png/ajm.png" alt="AJM Prestone Platform" loading="lazy" />
-                </div>
-                <div class="portfolio-card__details">
-                  <div class="portfolio-card__eyebrow">Full Stack Developer</div>
-                  <h3 class="portfolio-card__title">Vasmi Group</h3>
-                  <div class="portfolio-card__timeline">Sep 2024 - Dec 2024</div>
-                  <p class="portfolio-card__desc">
-                    Built and polished the AJM Prestone Infratech e-commerce web platform. Transformed Figma assets into
-                    pixel-perfect responsive templates, developed shopping cart interfaces, product catalogue grids, and
-                    optimized full-stack transaction flows.
-                  </p>
-                  <div class="portfolio-card__tech-list">
-                    <span class="tech-badge">MERN Stack</span>
-                    <span class="tech-badge">Figma Designs</span>
-                    <span class="tech-badge">Redux</span>
-                    <span class="tech-badge">Express.js</span>
-                    <span class="tech-badge">E-Commerce</span>
-                  </div>
-                  <div class="action-btn-group">
-                    <a href="https://ajm-prestone.vercel.app/" target="_blank" rel="noreferrer"
-                      class="action-btn action-btn--primary">
-                      <span>Visit E-Store</span>
-                      <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
-                        <path fill-rule="evenodd"
-                          d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5" />
-                        <path fill-rule="evenodd"
-                          d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z" />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- 3. Keyutech -->
-              <div class="portfolio-card">
-                <div class="portfolio-card__showcase portfolio-card__showcase--app-frame">
-                  <img src="./assets/png/adwise.png" alt="Adwise Mobile App" loading="lazy" />
-                </div>
-                <div class="portfolio-card__details">
-                  <div class="portfolio-card__eyebrow">Mobile Software Engineer</div>
-                  <h3 class="portfolio-card__title">Keyutech Pvt. Lmt.</h3>
-                  <div class="portfolio-card__timeline">Jan 2025 - Dec 2025</div>
-                  <p class="portfolio-card__desc">
-                    Leading mobile application development for the Adwise mobile platform. Responsible for designing
-                    clean UI interactions in React Native, managing stable global state, optimizing runtime speed, and
-                    coordinating active Google Play Store production pipelines.
-                  </p>
-                  <div class="portfolio-card__tech-list">
-                    <span class="tech-badge">React Native</span>
-                    <span class="tech-badge">Expo SDK</span>
-                    <span class="tech-badge">Android Studio</span>
-                    <span class="tech-badge">Play Store</span>
-                    <span class="tech-badge">Mobile UI/UX</span>
-                  </div>
-                  <div class="action-btn-group">
-                    <a href="https://play.google.com/store/apps/details?id=com.laventecruit.adwise&hl=en_IN"
-                      target="_blank" rel="noreferrer" class="action-btn action-btn--primary">
-                      <img src="./assets/android.png" alt="Android" width="16" height="16"
-                        style="filter: brightness(0) invert(1);" />
-                      <span>View on Play Store</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Coinyodha -->
-              <div class="portfolio-card">
-                <div class="portfolio-card__showcase">
-                  <img src="./assets/png/coinyodha.png" alt="Coinyodha platform" loading="lazy" />
-                </div>
-                <div class="portfolio-card__details">
-                  <div class="portfolio-card__eyebrow">Frontend Developer</div>
-              
-                  <h3 class="portfolio-card__title">Coinyodha</h3>
-                  <div class="portfolio-card__timeline">Jan 2026 - May 2026</div>
-              
-                  <p class="portfolio-card__desc">
-                    Built a user-facing platform for buying and selling custom crypto gift cards. Implemented
-                    responsive marketing pages, a wallet-style redemption flow, and multi-currency support with
-                    polished UI components.
-                  </p>
-                  <div class="portfolio-card__tech-list">
-                    <span class="tech-badge">HTML</span>
-                    <span class="tech-badge">CSS</span>
-                    <span class="tech-badge">JavaScript</span>
-                    <span class="tech-badge">UX</span>
-                    <span class="tech-badge">Angular</span>
-                    <span class="tech-badge">Laravel</span>
-                  </div>
-                  <div class="action-btn-group">
-                    <a href="https://www.coinyodha.com/fe/home" target="_blank" rel="noreferrer"
-                      class="action-btn action-btn--primary">
-                      <span>View Project </span>
-                      <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
-                        <path fill-rule="evenodd"
-                          d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5" />
-                        <path fill-rule="evenodd"
-                          d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z" />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </section>
-        <section id="certificate" class="about sec-pad main-container">
-          <div class="pad-md">
-            <h2 class="heading heading-sec heading-sec__mb-bg">
-              <span class="heading-sec__main text-break">Certificates</span>
-            </h2>
-
-            <div class="projects__content">
-
-              <!-- 1. Full Stack Certification -->
-              <div class="portfolio-card">
-                <div class="portfolio-card__showcase">
-                  <img src="./assets/png/certificate.png" alt="NxtWave Full Stack Specialization" loading="lazy" />
-                </div>
-                <div class="portfolio-card__details">
-                  <div class="portfolio-card__eyebrow">Professional Certification</div>
-                  <h3 class="portfolio-card__title">Full Stack Development</h3>
-                  <div class="portfolio-card__timeline">Dec 2020 - Aug 2022</div>
-                  <p class="portfolio-card__desc">
-                    Completed an intensive web engineering program in MERN stack technologies at NxtWave Disruptive
-                    Technologies Pvt. Lmt. Mastered frontend layouts, backend APIs, relational database integrations,
-                    and mobile-responsive architectures.
-                  </p>
-                  <div class="portfolio-card__tech-list">
-                    <span class="tech-badge">MERN Stack</span>
-                    <span class="tech-badge">Full Stack</span>
-                    <span class="tech-badge">Database Design</span>
-                    <span class="tech-badge">Vanilla JS</span>
-                    <span class="tech-badge">Frontend Dev</span>
-                  </div>
-                  <div class="action-btn-group">
-                    <a href="https://certificates.ccbp.in/intensive/irc?id=8CFNYL29PX" target="_blank" rel="noreferrer"
-                      class="action-btn action-btn--primary">
-                      <span>Verify Certificate</span>
-                      <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
-                        <path fill-rule="evenodd"
-                          d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5" />
-                        <path fill-rule="evenodd"
-                          d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z" />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </section>
-
-  </section>
-  <script src="./index.js"></script>
-  </div>
-  </div>
-  <section id="contact" class="contact sec-pad dynamicBg">
-    <div class="main-container flex-settings">
-      <h2 class="heading heading-sec heading-sec__mb-med">
-        <span class="heading-sec__main heading-sec__main--lt">Contact</span>
-        <span class="heading-sec__sub heading-sec__sub--lt">
-          Interested in collaborating or have a question? Reach out to
-          me, I'd love to hear from you!
-        </span>
-      </h2>
-      <div class="d-flex flex-row justify-content-center align-middle">
-        <div class="col-4 p-3">
-          <a href="mailto:ipvsaiganesh@gmail.com" class="btn btn-light contact-action">
-            <svg class="site-icon" aria-hidden="true">
-              <use href="#icon-mail"></use>
-            </svg>
-            <span>Email</span>
-          </a>
-        </div>
-        <div class="col-4 p-3">
-          <a class="btn btn-light contact-action" href="tel:+917780531969">
-            <svg class="site-icon" aria-hidden="true">
-              <use href="#icon-phone"></use>
-            </svg>
-            <span>Call</span>
-          </a>
+          <p class="section-header__subtitle">
+            I'm a Full Stack Developer with a passion for problem-solving and a knack for engineering efficient,
+            maintainable software solutions. Specializing in React.js, React Native, and modern backend architectures,
+            I bridge thoughtful design with production reliability.
+          </p>
         </div>
 
-        <div class="col-4 p-3">
-          <a href="https://drive.google.com/file/d/1g0z1gaw2E50F0WxGUlNm__awh5h2LsYj/view?usp=sharing" alt="resume"
-            class="btn btn-light contact-action" target="_blank">
-            <svg class="site-icon" aria-hidden="true">
-              <use href="#icon-resume"></use>
-            </svg>
-            <span>Resume</span>
-          </a>
+        <!-- Technical Stack -->
+        <div class="sub-block reveal">
+          <div class="sub-block__header">
+            <h3 class="sub-block__title">Technical Stack</h3>
+            <span class="sub-block__meta">18 Core Technologies</span>
+          </div>
+
+          <div class="skills-grid">
+            <div class="skill-tile">
+              <div class="skill-tile__icon-box">
+                <img class="skill-tile__icon" src="./assets/png/typescript.png" alt="TypeScript" loading="lazy" />
+              </div>
+              <span class="skill-tile__name">TypeScript</span>
+            </div>
+            <div class="skill-tile">
+              <div class="skill-tile__icon-box">
+                <img class="skill-tile__icon" src="./assets/svg/react.svg" alt="React.js" loading="lazy" />
+              </div>
+              <span class="skill-tile__name">React.js</span>
+            </div>
+            <div class="skill-tile">
+              <div class="skill-tile__icon-box">
+                <img class="skill-tile__icon" src="./assets/svg/react-native.svg" alt="React Native" loading="lazy" />
+              </div>
+              <span class="skill-tile__name">React Native</span>
+            </div>
+            <div class="skill-tile">
+              <div class="skill-tile__icon-box">
+                <img class="skill-tile__icon" src="./assets/svg/nodejs.svg" alt="Node.js" loading="lazy" />
+              </div>
+              <span class="skill-tile__name">Node.js</span>
+            </div>
+            <div class="skill-tile">
+              <div class="skill-tile__icon-box">
+                <img class="skill-tile__icon skill-tile__icon--invert-dark" src="./assets/svg/expressjs.svg"
+                  alt="Express.js" loading="lazy" />
+              </div>
+              <span class="skill-tile__name">Express.js</span>
+            </div>
+            <div class="skill-tile">
+              <div class="skill-tile__icon-box">
+                <img class="skill-tile__icon" src="./assets/svg/mongodb.svg" alt="MongoDB" loading="lazy" />
+              </div>
+              <span class="skill-tile__name">MongoDB</span>
+            </div>
+            <div class="skill-tile">
+              <div class="skill-tile__icon-box">
+                <img class="skill-tile__icon" src="./assets/png/postgre.png" alt="PostgreSQL" loading="lazy" />
+              </div>
+              <span class="skill-tile__name">PostgreSQL</span>
+            </div>
+            <div class="skill-tile">
+              <div class="skill-tile__icon-box">
+                <img class="skill-tile__icon" src="./assets/png/django.png" alt="Django" loading="lazy" />
+              </div>
+              <span class="skill-tile__name">Django</span>
+            </div>
+            <div class="skill-tile">
+              <div class="skill-tile__icon-box">
+                <img class="skill-tile__icon" src="./assets/svg/python-5.svg" alt="Python" loading="lazy" />
+              </div>
+              <span class="skill-tile__name">Python</span>
+            </div>
+            <div class="skill-tile">
+              <div class="skill-tile__icon-box">
+                <img class="skill-tile__icon" src="./assets/svg/logo-javascript.svg" alt="JavaScript" loading="lazy" />
+              </div>
+              <span class="skill-tile__name">JavaScript</span>
+            </div>
+            <div class="skill-tile">
+              <div class="skill-tile__icon-box">
+                <img class="skill-tile__icon" src="./assets/svg/redux.svg" alt="Redux" loading="lazy" />
+              </div>
+              <span class="skill-tile__name">Redux</span>
+            </div>
+            <div class="skill-tile">
+              <div class="skill-tile__icon-box">
+                <img class="skill-tile__icon" src="./assets/svg/html-1.svg" alt="HTML5" loading="lazy" />
+              </div>
+              <span class="skill-tile__name">HTML5</span>
+            </div>
+            <div class="skill-tile">
+              <div class="skill-tile__icon-box">
+                <img class="skill-tile__icon" src="./assets/svg/css-3.svg" alt="CSS3" loading="lazy" />
+              </div>
+              <span class="skill-tile__name">CSS3</span>
+            </div>
+            <div class="skill-tile">
+              <div class="skill-tile__icon-box">
+                <img class="skill-tile__icon" src="./assets/svg/sass-1.svg" alt="Sass" loading="lazy" />
+              </div>
+              <span class="skill-tile__name">Sass</span>
+            </div>
+            <div class="skill-tile">
+              <div class="skill-tile__icon-box">
+                <img class="skill-tile__icon" src="./assets/svg/git-icon.svg" alt="Git" loading="lazy" />
+              </div>
+              <span class="skill-tile__name">Git</span>
+            </div>
+            <div class="skill-tile">
+              <div class="skill-tile__icon-box">
+                <img class="skill-tile__icon skill-tile__icon--rounded" src="./assets/png/claudecode.png"
+                  alt="Claude Code" loading="lazy" />
+              </div>
+              <span class="skill-tile__name">Claude Code</span>
+            </div>
+            <div class="skill-tile">
+              <div class="skill-tile__icon-box">
+                <img class="skill-tile__icon" src="./assets/svg/visual-studio-code-1.svg" alt="VS Code" loading="lazy" />
+              </div>
+              <span class="skill-tile__name">VS Code</span>
+            </div>
+            <div class="skill-tile">
+              <div class="skill-tile__icon-box">
+                <img class="skill-tile__icon" src="./assets/svg/google-g-2015.svg" alt="Google Ecosystem" loading="lazy" />
+              </div>
+              <span class="skill-tile__name">Google</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Journey Timeline -->
+        <div class="sub-block reveal">
+          <div class="sub-block__header">
+            <h3 class="sub-block__title">Career &amp; Academic Timeline</h3>
+            <span class="sub-block__meta">2013 — 2026</span>
+          </div>
+
+          <ol class="timeline-list">
+            <li class="timeline-entry reveal">
+              <div class="timeline-entry__year">2025 — 2026</div>
+              <div class="timeline-entry__body">
+                <div class="timeline-entry__top">
+                  <h4 class="timeline-entry__org">Keyutech Pvt. Ltd.</h4>
+                  <span class="timeline-entry__role">Mobile &amp; Frontend Developer</span>
+                </div>
+                <p class="timeline-entry__desc">
+                  Engineered Android mobile applications using React Native and Expo (Adwise) and built the frontend
+                  web platform for Coinyodha, a custom crypto gift card marketplace, focusing on responsive UI,
+                  state management, and production releases.
+                </p>
+              </div>
+            </li>
+
+            <li class="timeline-entry reveal">
+              <div class="timeline-entry__year">2024</div>
+              <div class="timeline-entry__body">
+                <div class="timeline-entry__top">
+                  <h4 class="timeline-entry__org">Vasmi Group</h4>
+                  <span class="timeline-entry__role">Full Stack Developer</span>
+                </div>
+                <p class="timeline-entry__desc">
+                  Developed MERN stack e-commerce applications translated pixel-for-pixel from Figma designs, including
+                  catalogue systems and full-stack checkout flows.
+                </p>
+              </div>
+            </li>
+
+            <li class="timeline-entry reveal">
+              <div class="timeline-entry__year">2021 — 2023</div>
+              <div class="timeline-entry__body">
+                <div class="timeline-entry__top">
+                  <h4 class="timeline-entry__org">Helical IT Solutions Pvt. Ltd.</h4>
+                  <span class="timeline-entry__role">Frontend Developer</span>
+                </div>
+                <p class="timeline-entry__desc">
+                  Frontend Developer based in Hyderabad specializing in Data Warehousing, Business Intelligence, and Big
+                  Data Analytics. Architected the Dashboard Designer v5.0 module for Helical Insight.
+                </p>
+              </div>
+            </li>
+
+            <li class="timeline-entry reveal">
+              <div class="timeline-entry__year">2020 — 2022</div>
+              <div class="timeline-entry__body">
+                <div class="timeline-entry__top">
+                  <h4 class="timeline-entry__org">NxtWave Disruptive Technologies Pvt. Ltd.</h4>
+                  <span class="timeline-entry__role">Apprenticeship • MERN Stack</span>
+                </div>
+                <p class="timeline-entry__desc">
+                  Completed intensive full-stack engineering training covering React.js, Node.js, Express, relational
+                  databases, and responsive design systems.
+                </p>
+              </div>
+            </li>
+
+            <li class="timeline-entry reveal">
+              <div class="timeline-entry__year">2021</div>
+              <div class="timeline-entry__body">
+                <div class="timeline-entry__top">
+                  <h4 class="timeline-entry__org">JNTU — Keshav Memorial Institute of Technology</h4>
+                  <span class="timeline-entry__role">Bachelor of Technology in Computer Science</span>
+                </div>
+                <p class="timeline-entry__desc">
+                  Graduated with a foundational engineering degree in Computer Science and Software Engineering.
+                </p>
+              </div>
+            </li>
+
+            <li class="timeline-entry reveal">
+              <div class="timeline-entry__year">2015</div>
+              <div class="timeline-entry__body">
+                <div class="timeline-entry__top">
+                  <h4 class="timeline-entry__org">Narayana Junior College</h4>
+                  <span class="timeline-entry__role">Board of Intermediate Education</span>
+                </div>
+                <p class="timeline-entry__desc">
+                  Completed Higher Secondary Education with <strong>94.4 / 100.0</strong>.
+                </p>
+              </div>
+            </li>
+
+            <li class="timeline-entry reveal">
+              <div class="timeline-entry__year">2013</div>
+              <div class="timeline-entry__body">
+                <div class="timeline-entry__top">
+                  <h4 class="timeline-entry__org">St Paul’s High School</h4>
+                  <span class="timeline-entry__role">School of Secondary Education</span>
+                </div>
+                <p class="timeline-entry__desc">
+                  Completed Secondary School Certificate with CGPA <strong>9.0 / 10.0</strong>.
+                </p>
+              </div>
+            </li>
+          </ol>
         </div>
       </div>
-    </div>
+    </section>
 
-  </section>
-  <footer class="main-footer">
-    <div class="pb-5 p-3 main-container d-flex flex-column justify-content-center align-items-center">
-      <h3><a class="back-to-top-text" href="./index.html#home">BACK TO TOP</a>
-      </h3>
-      <!-- If you give me some credit or shoutout here by linking to my website, then it will be a big thing for me and will help me a lot :) -->
-      <!-- <div class="main-footer__lower">
-          &copy; Copyright 2021. Made by
-          <a rel="noreferrer" target="_blank" href="https://rammaheshwari.com"
-            >Ram Maheshwari</a
-          >
-        </div> -->
+    <!-- Section 02: Selected Projects -->
+    <section id="projects" class="section section--tinted">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-header__index">02 / Selected Projects</span>
+          <h2 class="section-header__title">
+            Featured <em class="serif-italic">Builds</em>
+          </h2>
+          <p class="section-header__subtitle">
+            Mobile applications and web interfaces crafted with attention to interaction, performance, and clarity.
+          </p>
+        </div>
+
+        <div class="showcase-stack">
+          <!-- Project 01: Recurrly -->
+          <article class="showcase-card reveal">
+            <div class="showcase-card__media showcase-card__media--device">
+              <div class="device-frame">
+                <video class="showcase-video" controls playsinline preload="metadata">
+                  <source src="./assets/recurrlyvideo.mov" type="video/quicktime" />
+                  <source src="./assets/recurrlyvideo.mov" type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+            </div>
+            <div class="showcase-card__body">
+              <div class="showcase-card__meta">
+                <span class="mono-idx">01</span>
+                <span class="meta-sep" aria-hidden="true">/</span>
+                <span>Mobile App &bull; React Native</span>
+              </div>
+              <h3 class="showcase-card__title">Recurrly</h3>
+              <p class="showcase-card__period">Expo SDK 56 &bull; Clerk SDK</p>
+              <p class="showcase-card__desc">
+                A React Native application demonstrating a refined subscription and video experience using Expo SDK 56
+                with secure user authentication powered by Clerk.
+              </p>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li class="tag-pill">React Native</li>
+                <li class="tag-pill">Expo SDK 56</li>
+                <li class="tag-pill">Clerk SDK</li>
+                <li class="tag-pill">Auth</li>
+              </ul>
+              <div class="showcase-card__actions">
+                <a href="https://drive.google.com/file/d/1sif97Rp8G4kraP4PvVm76XzoqSTytcuM/view?usp=sharing"
+                  target="_blank" rel="noreferrer" class="btn-mono btn-mono--primary btn-mono--sm">
+                  <span>Download APK</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 02: Classy -->
+          <article class="showcase-card showcase-card--reverse reveal">
+            <div class="showcase-card__media showcase-card__media--device">
+              <div class="device-frame">
+                <video class="showcase-video" controls playsinline preload="metadata">
+                  <source src="./assets/classy-app.mp4" type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+            </div>
+            <div class="showcase-card__body">
+              <div class="showcase-card__meta">
+                <span class="mono-idx">02</span>
+                <span class="meta-sep" aria-hidden="true">/</span>
+                <span>Android App &bull; Expo</span>
+              </div>
+              <h3 class="showcase-card__title">Classy — Lucky Draw App</h3>
+              <p class="showcase-card__desc">
+                A high-performance Android mobile application built with React Native and Expo to coordinate lucky draws,
+                raffle management, and transparent prize distribution.
+              </p>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li class="tag-pill">React Native</li>
+                <li class="tag-pill">Expo</li>
+                <li class="tag-pill">Android Dev</li>
+                <li class="tag-pill">Flexbox</li>
+                <li class="tag-pill">Mobile UI</li>
+              </ul>
+              <div class="showcase-card__actions">
+                <a href="https://github.com/pvsaiganesh/Classy-App" target="_blank" rel="noreferrer"
+                  class="btn-mono btn-mono--primary btn-mono--sm">
+                  <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8" />
+                  </svg>
+                  <span>GitHub Source</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 03: Spotify Music Player -->
+          <article class="showcase-card reveal">
+            <div class="showcase-card__media">
+              <div class="browser-frame">
+                <img src="./assets/png/spotify.png" alt="Spotify Music Player dashboard interface" loading="lazy"
+                  class="showcase-img" />
+              </div>
+            </div>
+            <div class="showcase-card__body">
+              <div class="showcase-card__meta">
+                <span class="mono-idx">03</span>
+                <span class="meta-sep" aria-hidden="true">/</span>
+                <span>Web App &bull; Frontend</span>
+              </div>
+              <h3 class="showcase-card__title">Spotify Music Player</h3>
+              <p class="showcase-card__desc">
+                An interactive Spotify dashboard player featuring secure authentication, audio playback controls, global
+                playlist browsing, and responsive track search.
+              </p>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li class="tag-pill">React.js</li>
+                <li class="tag-pill">Redux</li>
+                <li class="tag-pill">CSS Grid</li>
+                <li class="tag-pill">REST APIs</li>
+                <li class="tag-pill">Authentication</li>
+              </ul>
+
+              <div class="credential-box">
+                <span class="credential-box__title">Demo Credentials</span>
+                <div class="credential-box__row">
+                  <button type="button" class="copy-chip" data-copy="rahul" title="Copy username">
+                    <span class="copy-chip__k">User:</span>
+                    <code>rahul</code>
+                  </button>
+                  <button type="button" class="copy-chip" data-copy="rahul@2021" title="Copy password">
+                    <span class="copy-chip__k">Pass:</span>
+                    <code>rahul@2021</code>
+                  </button>
+                </div>
+              </div>
+
+              <div class="showcase-card__actions">
+                <a href="https://pvsgspotify.ccbp.tech/" target="_blank" rel="noreferrer"
+                  class="btn-mono btn-mono--primary btn-mono--sm">
+                  <span>Launch Live Demo</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 04: WhatsApp Web Clone -->
+          <article class="showcase-card showcase-card--reverse reveal">
+            <div class="showcase-card__media">
+              <div class="browser-frame">
+                <img src="./assets/jpeg/whatsapp-clone.jpg" alt="WhatsApp Web Clone chat interface" loading="lazy"
+                  class="showcase-img" />
+              </div>
+            </div>
+            <div class="showcase-card__body">
+              <div class="showcase-card__meta">
+                <span class="mono-idx">04</span>
+                <span class="meta-sep" aria-hidden="true">/</span>
+                <span>Web App &bull; Chat UI</span>
+              </div>
+              <h3 class="showcase-card__title">WhatsApp Web Clone</h3>
+              <p class="showcase-card__desc">
+                An interactive web chat frontend modeled after WhatsApp Web, focusing on fluid responsive transitions,
+                instant conversation search filters, and clean messaging views.
+              </p>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li class="tag-pill">HTML5</li>
+                <li class="tag-pill">CSS Flexbox</li>
+                <li class="tag-pill">Vanilla JS</li>
+                <li class="tag-pill">Local Storage</li>
+                <li class="tag-pill">Responsive UI</li>
+              </ul>
+              <div class="showcase-card__actions">
+                <a href="https://sunny-babka-977efc.netlify.app" target="_blank" rel="noreferrer"
+                  class="btn-mono btn-mono--primary btn-mono--sm">
+                  <span>Launch Web App</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Work Experience -->
+    <section id="work" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-header__index">03 / Experience</span>
+          <h2 class="section-header__title">
+            Work <em class="serif-italic">Experience</em>
+          </h2>
+          <p class="section-header__subtitle">
+            Production platforms, enterprise BI tools, and Play Store mobile apps delivered across engineering teams.
+          </p>
+        </div>
+
+        <div class="showcase-stack">
+          <!-- Work 01: Keyutech Pvt. Ltd. (Coinyodha & Adwise) -->
+          <article class="showcase-card reveal">
+            <div class="showcase-card__media showcase-card__media--dual">
+              <figure class="dual-frame-item">
+                <div class="browser-frame">
+                  <img src="./assets/png/coinyodha.png" alt="Coinyodha platform interface built at Keyutech"
+                    loading="lazy" class="showcase-img" />
+                </div>
+                <figcaption class="dual-frame-caption">Coinyodha &bull; Web Platform</figcaption>
+              </figure>
+              <figure class="dual-frame-item">
+                <div class="browser-frame">
+                  <img src="./assets/png/adwise.png" alt="Adwise mobile application on Google Play" loading="lazy"
+                    class="showcase-img" />
+                </div>
+                <figcaption class="dual-frame-caption">Adwise &bull; Android App</figcaption>
+              </figure>
+            </div>
+            <div class="showcase-card__body">
+              <div class="showcase-card__meta">
+                <span class="mono-idx">01</span>
+                <span class="meta-sep" aria-hidden="true">/</span>
+                <span>Mobile &amp; Frontend Developer</span>
+              </div>
+              <h3 class="showcase-card__title">Keyutech Pvt. Ltd.</h3>
+              <p class="showcase-card__period">Jan 2025 — May 2026</p>
+              <p class="showcase-card__desc">
+                Delivered production web and mobile products at Keyutech: built the frontend for
+                <strong>Coinyodha</strong> (custom crypto gift card marketplace with wallet-style redemption and
+                multi-currency UI) and led React Native development for <strong>Adwise</strong> on the Google Play
+                Store.
+              </p>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li class="tag-pill">React Native</li>
+                <li class="tag-pill">Expo SDK</li>
+                <li class="tag-pill">Angular</li>
+                <li class="tag-pill">Laravel</li>
+                <li class="tag-pill">JavaScript</li>
+                <li class="tag-pill">Play Store</li>
+              </ul>
+              <div class="showcase-card__actions">
+                <a href="https://www.coinyodha.com/fe/home" target="_blank" rel="noreferrer"
+                  class="btn-mono btn-mono--primary btn-mono--sm">
+                  <span>View Coinyodha</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M7 7h10v10" />
+                  </svg>
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.laventecruit.adwise&hl=en_IN" target="_blank"
+                  rel="noreferrer" class="btn-mono btn-mono--secondary btn-mono--sm">
+                  <span>Adwise on Play Store</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Work 02: Vasmi Group -->
+          <article class="showcase-card showcase-card--reverse reveal">
+            <div class="showcase-card__media">
+              <div class="browser-frame">
+                <img src="./assets/png/ajm.png" alt="AJM Prestone e-commerce web platform" loading="lazy"
+                  class="showcase-img" />
+              </div>
+            </div>
+            <div class="showcase-card__body">
+              <div class="showcase-card__meta">
+                <span class="mono-idx">02</span>
+                <span class="meta-sep" aria-hidden="true">/</span>
+                <span>Full Stack Developer</span>
+              </div>
+              <h3 class="showcase-card__title">Vasmi Group</h3>
+              <p class="showcase-card__period">Sep 2024 — Dec 2024</p>
+              <p class="showcase-card__desc">
+                Built and refined the AJM Prestone Infratech e-commerce web platform. Transformed Figma specifications
+                into pixel-accurate responsive templates, product catalogue grids, shopping cart interfaces, and
+                full-stack transaction flows.
+              </p>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li class="tag-pill">MERN Stack</li>
+                <li class="tag-pill">Figma Designs</li>
+                <li class="tag-pill">Redux</li>
+                <li class="tag-pill">Express.js</li>
+                <li class="tag-pill">E-Commerce</li>
+              </ul>
+              <div class="showcase-card__actions">
+                <a href="https://ajm-prestone.vercel.app/" target="_blank" rel="noreferrer"
+                  class="btn-mono btn-mono--primary btn-mono--sm">
+                  <span>Visit E-Store</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Work 03: Helical IT Solutions -->
+          <article class="showcase-card reveal">
+            <div class="showcase-card__media">
+              <div class="browser-frame">
+                <img src="./assets/png/Dashboard-Designer-Version-5.0-10.png"
+                  alt="Helical Insight 5.0 Dashboard Designer" loading="lazy" class="showcase-img" />
+              </div>
+            </div>
+            <div class="showcase-card__body">
+              <div class="showcase-card__meta">
+                <span class="mono-idx">03</span>
+                <span class="meta-sep" aria-hidden="true">/</span>
+                <span>Frontend Developer</span>
+              </div>
+              <h3 class="showcase-card__title">Helical IT Solutions</h3>
+              <p class="showcase-card__period">Aug 2021 — Jul 2023</p>
+              <p class="showcase-card__desc">
+                Designed and engineered the Dashboard Designer module (Version 5.0) for Helical Insight—an enterprise
+                business intelligence and data visualization platform. Implemented drag-and-drop grids, dependent filter
+                pipelines, and granular widget customization.
+              </p>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li class="tag-pill">React.js</li>
+                <li class="tag-pill">Redux</li>
+                <li class="tag-pill">HTML5 / CSS3</li>
+                <li class="tag-pill">Data Viz</li>
+                <li class="tag-pill">Bootstrap</li>
+              </ul>
+              <div class="showcase-card__actions">
+                <a href="https://www.helicalinsight.com/dashboard-designer-version-5-0-getting-started" target="_blank"
+                  rel="noreferrer" class="btn-mono btn-mono--primary btn-mono--sm">
+                  <span>Explore Module Docs</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Certificates -->
+    <section id="certificate" class="section section--tinted">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-header__index">04 / Credentials</span>
+          <h2 class="section-header__title">
+            Verified <em class="serif-italic">Certification</em>
+          </h2>
+        </div>
+
+        <article class="showcase-card reveal">
+          <div class="showcase-card__media">
+            <div class="browser-frame">
+              <img src="./assets/png/certificate.png" alt="NxtWave Full Stack Specialization Certificate" loading="lazy"
+                class="showcase-img" />
+            </div>
+          </div>
+          <div class="showcase-card__body">
+            <div class="showcase-card__meta">
+              <span class="mono-idx">IRC</span>
+              <span class="meta-sep" aria-hidden="true">/</span>
+              <span>Professional Certification</span>
+            </div>
+            <h3 class="showcase-card__title">Full Stack Development (MERN)</h3>
+            <p class="showcase-card__period">Dec 2020 — Aug 2022 &bull; NxtWave Disruptive Technologies</p>
+            <p class="showcase-card__desc">
+              Completed an intensive web engineering program in MERN stack technologies at NxtWave Disruptive
+              Technologies Pvt. Ltd., mastering frontend architecture, backend APIs, relational databases, and
+              responsive systems across 600+ hours of coding.
+            </p>
+            <ul class="tag-list" aria-label="Certification topics">
+              <li class="tag-pill">MERN Stack</li>
+              <li class="tag-pill">Full Stack</li>
+              <li class="tag-pill">Database Design</li>
+              <li class="tag-pill">JavaScript</li>
+              <li class="tag-pill">Frontend Dev</li>
+            </ul>
+            <div class="showcase-card__actions">
+              <a href="https://certificates.ccbp.in/intensive/irc?id=8CFNYL29PX" target="_blank" rel="noreferrer"
+                class="btn-mono btn-mono--primary btn-mono--sm">
+                <span>Verify Certificate</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 05: Contact -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-card__header">
+            <span class="section-header__index">05 / Contact</span>
+            <h2 class="contact-card__title">
+              Let’s build something <em class="serif-italic">enduring</em>.
+            </h2>
+            <p class="contact-card__subtitle">
+              Interested in collaborating on a web or mobile product, or discussing an engineering role? I’d love to hear
+              from you.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-tile">
+              <div class="contact-tile__icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+              </div>
+              <div class="contact-tile__label">Email</div>
+              <a href="mailto:ipvsaiganesh@gmail.com" class="contact-tile__value">ipvsaiganesh@gmail.com</a>
+              <button type="button" class="contact-tile__copy" data-copy="ipvsaiganesh@gmail.com">
+                Copy address
+              </button>
+            </div>
+
+            <div class="contact-tile">
+              <div class="contact-tile__icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </div>
+              <div class="contact-tile__label">Phone</div>
+              <a href="tel:+917780531969" class="contact-tile__value">+91 77805 31969</a>
+              <button type="button" class="contact-tile__copy" data-copy="+917780531969">
+                Copy number
+              </button>
+            </div>
+
+            <a href="https://wa.me/917780531969?text=Hi" target="_blank" rel="noreferrer" class="contact-tile contact-tile--link">
+              <div class="contact-tile__icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path
+                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+              </div>
+              <div class="contact-tile__label">WhatsApp</div>
+              <span class="contact-tile__value">Start a direct chat</span>
+              <span class="contact-tile__cta">Open WhatsApp &rarr;</span>
+            </a>
+
+            <a href="https://drive.google.com/file/d/1g0z1gaw2E50F0WxGUlNm__awh5h2LsYj/view?usp=sharing" target="_blank"
+              rel="noreferrer" class="contact-tile contact-tile--link">
+              <div class="contact-tile__icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                  <path d="M10 9H8M16 13H8M16 17H8" />
+                </svg>
+              </div>
+              <div class="contact-tile__label">Resume</div>
+              <span class="contact-tile__value">Curriculum Vitae</span>
+              <span class="contact-tile__cta">View PDF &rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <span class="brand__mark brand__mark--sm" aria-hidden="true">SG</span>
+        <span>P V Sai Ganesh &mdash; Full Stack &amp; Mobile Engineer</span>
+      </div>
+
+      <div class="site-footer__links">
+        <a href="https://www.linkedin.com/in/pvsaiganesh/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="https://github.com/pvsaiganesh" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="mailto:ipvsaiganesh@gmail.com">Email</a>
+      </div>
+
+      <a href="#home" class="back-to-top" aria-label="Back to top">
+        <span>Back to top</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m18 15-6-6-6 6" />
+        </svg>
+      </a>
     </div>
   </footer>
-  </section>
+
+  <!-- Subtle Copy Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./index.js"></script>
 </body>
 
 </html>
